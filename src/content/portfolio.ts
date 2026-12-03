@@ -1,4 +1,5 @@
 import type {
+  CaseStudy,
   ExperienceItem,
   PortfolioProject,
   Profile,
@@ -8,8 +9,8 @@ import type {
 
 export const profile = {
   name: 'Sergey Dushevski',
-  title: 'Senior Full-Stack & Mobile Developer',
-  experienceLabel: '7+ years shipping web and mobile products',
+  title: 'Senior React Native Developer (iOS/Android)',
+  focus: 'Mobile accessibility & performance',
   location: 'Tel Aviv District, Israel',
   summary:
     'React Native and TypeScript specialist with full-stack depth in Node.js and NestJS, focused on accessible systems, product performance, and maintainable delivery.',
@@ -143,6 +144,33 @@ export const experiences = [
   },
 ] satisfies readonly ExperienceItem[]
 
+// Built only from wording already approved for the site (see the Mekome entry above).
+// To publish it as a full case study: add how the startup gain was measured and
+// verified on iOS and Android to `verified`, then set `status` to 'ready'.
+export const caseStudy: CaseStudy = {
+  status: 'draft',
+  experienceProjectId: 'mekome',
+  title: 'Mekome',
+  context: 'A communication platform connecting municipalities, communities, and residents.',
+  meta: 'ABRA · React Native, React, native Android',
+  owned: [
+    'Built mobile and web experiences for messaging, events, and community services',
+    'Used native Android where React Native alone was not sufficient',
+  ],
+  changed: [
+    'Enabled Hermes and lazy loading to materially improve application startup',
+  ],
+  verified: [],
+  image: {
+    src: '/experience/mekome-interface.webp',
+    alt: 'Mekome mobile finance screen showing community charges and balances in Hebrew',
+    caption: 'Mekome community finance screen (Hebrew UI)',
+    fit: 'contain',
+    position: 'center',
+  },
+  publicUrl: 'https://mekome.net/',
+}
+
 export const skillGroups = [
   {
     id: 'mobile',
@@ -180,7 +208,6 @@ export const projects = [
       'A local coordination layer for Codex CLI and Claude Code, built around human-guided collaboration, reciprocal review, safe worktrees, and recoverable sessions.',
     technologies: ['TypeScript', 'Node.js', 'Agent workflows', 'Terminal UX'],
     repositoryUrl: 'https://github.com/sergeydus/agent-bridge',
-    accent: 'purple',
   },
   {
     kind: 'demo',
@@ -195,7 +222,6 @@ export const projects = [
       src: '/projects/deadlock-draft-oracle.webp',
       alt: 'Deadlock Draft Oracle project interface with its bold lime title and feature labels',
     },
-    accent: 'green',
   },
   {
     kind: 'demo',
@@ -208,10 +234,9 @@ export const projects = [
     repositoryUrl: 'https://github.com/sergeydus/domino_fill',
     image: {
       src: '/projects/domino-fill.webp',
-      alt: 'Domino Fill puzzle board with numbered rows, columns, and placed domino tiles',
-      position: 'center 34%',
+      alt: 'Solved Domino Fill puzzle: a 6 by 6 board of dominoes and rocks with every edge target met, beside a Solved! panel',
+      position: 'center',
     },
-    accent: 'blue',
   },
   {
     kind: 'demo',
@@ -226,7 +251,6 @@ export const projects = [
       src: '/projects/greenpark.webp',
       alt: 'GreenPark landing page presenting nature-friendly parking solutions',
     },
-    accent: 'green',
   },
   {
     kind: 'packages',
@@ -249,7 +273,6 @@ export const projects = [
         description: 'Dynamic Tailwind class management for Angular applications',
       },
     ],
-    accent: 'orange',
   },
   {
     kind: 'demo',
@@ -264,7 +287,6 @@ export const projects = [
       src: '/projects/dither-it-art.webp',
       alt: 'A vivid mountain landscape transformed with an ordered color-dithering pattern',
     },
-    accent: 'purple',
   },
 ] satisfies readonly PortfolioProject[]
 

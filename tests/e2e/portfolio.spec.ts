@@ -66,6 +66,11 @@ test('loads the canonical export and completes the primary journey', async ({ pa
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0)
   await expect(page.locator('a[href*="linkedin.com"]')).toHaveCount(0)
 
+  await expect(page.getByText('Senior React Native Developer (iOS/Android)', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: /^View mobile (work|case study)$/ }).click()
+  await expect(page).toHaveURL(/#case-study$/)
+  await expect(page.getByRole('heading', { name: 'Mekome', level: 3 })).toBeVisible()
+
   await page.getByRole('link', { name: 'Explore experience' }).click()
   await expect(page).toHaveURL(/#experience$/)
   await expect(page.locator('#experience')).toBeVisible()
