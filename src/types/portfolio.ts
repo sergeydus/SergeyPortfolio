@@ -1,7 +1,7 @@
 export interface Profile {
   name: string
   title: string
-  experienceLabel: string
+  focus: string
   location: string
   summary: string
   email: string
@@ -41,8 +41,6 @@ export interface SkillGroup {
   items: readonly string[]
 }
 
-export type ProjectAccent = 'blue' | 'green' | 'orange' | 'purple'
-
 export interface ProjectImage {
   src: string
   alt: string
@@ -55,8 +53,26 @@ interface ProjectBase {
   title: string
   description: string
   technologies: readonly string[]
-  accent: ProjectAccent
   image?: ProjectImage
+}
+
+/**
+ * A mobile case study featured at the top of Selected work.
+ * `draft` shows it as "Featured mobile work"; `ready` (requires `verified`)
+ * promotes it to "Mobile case study" and makes it the hero's primary action.
+ */
+export interface CaseStudy {
+  status: 'draft' | 'ready'
+  /** Id of the ExperienceProject this study expands, so Experience links here instead of repeating it. */
+  experienceProjectId: string
+  title: string
+  context: string
+  meta: string
+  owned: readonly string[]
+  changed: readonly string[]
+  verified: readonly string[]
+  image: ProjectImage & { caption: string }
+  publicUrl?: string
 }
 
 export interface DemoProject extends ProjectBase {

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 const navItems = [
   { name: 'About', href: '#about' },
   { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
+  { name: 'Work', href: '#projects' },
   { name: 'Skills', href: '#skills' },
   { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
@@ -36,20 +36,19 @@ export default function Header() {
         <div className="flex min-h-11 items-center justify-between gap-4">
           <a
             href="#top"
-            className="group rounded-md font-mono text-xs font-black uppercase tracking-[0.16em] text-white transition-colors hover:text-cyan-300 sm:text-sm"
+            className="rounded-md text-sm font-bold text-white transition-colors hover:text-cyan-300 sm:text-base"
           >
-            <span className="mr-2 inline-block h-2 w-2 bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.8)] transition-transform group-hover:rotate-45" />
-            Sergey.D
+            Sergey Dushevski
           </a>
 
           <div className="hidden items-center gap-1 lg:flex">
-            {navItems.map((item, index) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3 py-2 font-mono text-[0.66rem] font-bold uppercase tracking-[0.13em] text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-cyan-300"
+                className="rounded-full px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-cyan-300"
               >
-                <span aria-hidden="true" className="mr-1.5 text-slate-400/80">0{index + 1}</span>{item.name}
+                {item.name}
               </a>
             ))}
           </div>
@@ -84,7 +83,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex min-h-11 items-center rounded-lg px-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-slate-300 hover:bg-white/[0.06] hover:text-cyan-300"
+                className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-slate-300 hover:bg-white/[0.06] hover:text-cyan-300"
               >
                 {item.name}
               </a>

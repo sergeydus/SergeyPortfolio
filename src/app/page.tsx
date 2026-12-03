@@ -21,9 +21,9 @@ export default function Home() {
         <Education />
         <Contact />
       </main>
-      <footer className="flex flex-col gap-2 border-t border-white/10 bg-[#030712] px-5 py-7 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <footer className="flex flex-col gap-2 border-t border-white/10 bg-[#030712] px-5 py-7 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <span>© {new Date().getFullYear()} Sergey Dushevski</span>
-        <span>Built with Next.js / Designed with intent</span>
+        <span>Built with Next.js</span>
       </footer>
     </>
   )
