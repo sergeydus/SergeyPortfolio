@@ -234,8 +234,8 @@ export const projects = [
     repositoryUrl: 'https://github.com/sergeydus/domino_fill',
     image: {
       src: '/projects/domino-fill.webp',
-      alt: 'Domino Fill puzzle board with numbered rows, columns, and placed domino tiles',
-      position: 'center 34%',
+      alt: 'Solved Domino Fill puzzle: a 6 by 6 board of dominoes and rocks with every edge target met, beside a Solved! panel',
+      position: 'center',
     },
   },
   {
